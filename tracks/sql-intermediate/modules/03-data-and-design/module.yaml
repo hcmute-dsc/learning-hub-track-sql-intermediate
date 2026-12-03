@@ -1,7 +1,7 @@
 # Chương (module). Đặc tả: CONTENT-SPECIFICATION §3.2
 uid: 01a23b40-1a00-7a11-9c58-000000000003
 slug: data-and-design
-title: "Chương 3: Nhập xuất dữ liệu và thiết kế database"
+title: "Nhập xuất dữ liệu và thiết kế database"
 summary: "Đưa dữ liệu vào và ra khỏi PostgreSQL bằng COPY và CSV, rồi thiết kế schema cho đúng ngay từ đầu: chuẩn hóa, khóa, đặt tên."
 lessons:
   - 01-import-export-data

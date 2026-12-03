@@ -1,7 +1,7 @@
 # Chương (module). Đặc tả: CONTENT-SPECIFICATION §3.2
 uid: 01a23b40-1a00-7a11-9c58-000000000002
 slug: window-recursive
-title: "Chương 2: Window function và CTE đệ quy"
+title: "Window function và CTE đệ quy"
 summary: "Tính xếp hạng, lũy kế, so với dòng trước mà không gộp dòng; duyệt dữ liệu dạng cây như danh mục và sơ đồ tổ chức bằng CTE đệ quy."
 lessons:
   - 01-window-functions

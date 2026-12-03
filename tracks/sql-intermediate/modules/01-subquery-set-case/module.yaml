@@ -7,7 +7,9 @@ lessons:
   - 01-subquery
   - 02-union-intersect
   - 03-case-when
+  - 04-review
 exercises:
   - subquery-exercises
   - union-intersect-exercises
   - case-when-exercises
+  - review-exercises

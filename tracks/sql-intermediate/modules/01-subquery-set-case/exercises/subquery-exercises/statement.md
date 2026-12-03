@@ -145,7 +145,7 @@ Kết quả:
 | 11 | ACC-004 | Tai nghe Sony WH-1000XM5 | 7990000 |
 | 12 | ACC-007 | Sạc Anker 65W | 890000 |
 
-Nếu hai sản phẩm cùng danh mục bằng giá cao nhất, cả hai đều được in. Đây là bài "top-1 mỗi nhóm"; [Ngày 29](../../../02-window-recursive/lessons/01-window-functions.md) có cách tổng quát hơn với window function.
+Nếu hai sản phẩm cùng danh mục bằng giá cao nhất, cả hai đều được in. Đây là bài "top-1 mỗi nhóm"; [Window function và truy vấn đệ quy](../../../02-window-recursive/lessons/01-window-functions.md) có cách tổng quát hơn với window function.
 </details>
 
 **Bài 6.** Trong năm 2025, tháng nào có nhiều đơn nhất (tính mọi trạng thái)? Nếu nhiều tháng bằng nhau thì in hết. Dùng CTE.

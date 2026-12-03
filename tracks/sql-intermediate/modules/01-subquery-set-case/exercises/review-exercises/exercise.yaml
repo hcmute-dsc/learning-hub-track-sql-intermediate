@@ -1,0 +1,18 @@
+uid: "7ff5b65b-1f1b-575e-891c-5daf008cf58d"
+slug: "review-exercises"
+title: "Bài tập: Ôn tập - Báo cáo trên DSC Shop"
+type: "self_check"
+difficulty: "medium"
+lesson: "review"
+estimatedMinutes: 130
+tags:
+  - "sql"
+authors:
+  - "github:TienNHM"
+license: "MIT"
+spec:
+  checklist:
+    - "Mọi báo cáo doanh thu dùng cùng quy ước `status NOT IN ('pending', 'cancelled')`"
+    - "Tổng hợp về mức đơn hàng trong CTE trước khi tính trung bình hoặc JOIN thêm bảng con"
+    - "Tự chấm theo thang 17 điểm ở mục \"Tự đánh giá\""
+    - "Ôn lại bài tương ứng với những bài làm sai"

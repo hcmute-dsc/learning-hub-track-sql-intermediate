@@ -2,7 +2,7 @@ Closes #
 
 ## Thay đổi gì?
 
-<!-- Ví dụ: thêm bài "JOIN nhiều bảng", sửa đáp án bài 3 Ngày 10 -->
+<!-- Ví dụ: thêm bài "JOIN nhiều bảng", sửa đáp án câu 3 bài JOIN -->
 
 ## Loại thay đổi
 

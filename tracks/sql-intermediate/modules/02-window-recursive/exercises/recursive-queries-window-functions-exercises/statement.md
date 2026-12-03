@@ -312,7 +312,7 @@ Kết quả:
 | Phụ kiện | 65657000 | 12.2 |
 | Thiết bị mạng | 0 | 0.0 |
 
-Tổng ba nhóm bằng 536291000, khớp với tổng doanh thu 22 tháng ở Bài 4. Lọc trạng thái đơn được đặt trong CTE `ban_hang` chứ không ở WHERE ngoài cùng, để LEFT JOIN không biến thành INNER JOIN (bẫy đã gặp ở [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7)).
+Tổng ba nhóm bằng 536291000, khớp với tổng doanh thu 22 tháng ở Bài 4. Lọc trạng thái đơn được đặt trong CTE `ban_hang` chứ không ở WHERE ngoài cùng, để LEFT JOIN không biến thành INNER JOIN (bẫy đã gặp ở [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7)).
 </details>
 
 **Bài 9.** Với mỗi nhân viên có cấp dưới, tính tổng số cấp dưới (mọi cấp) và tổng lương của cả nhóm (gồm chính người đó). Chỉ dùng **một** CTE đệ quy cho tất cả nhân viên.

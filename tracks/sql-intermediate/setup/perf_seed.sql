@@ -1,5 +1,5 @@
 -- =============================================================
--- Dữ liệu lớn cho các bài hiệu năng (Ngày 04, 15, 19, 20, 21, 25 và 28): schema perf
+-- Dữ liệu lớn cho các bài hiệu năng (bài “ORDER BY và LIMIT, sắp xếp và phân trang”, “Index”, “View và materialized view”, “Đọc kế hoạch thực thi với EXPLAIN”, “Ôn tập: database objects”, “SQL và dữ liệu lớn”, “Tối ưu truy vấn”): schema perf
 -- 100.000 khách, 1.000.000 đơn hàng. Chạy mất khoảng 10 giây:
 --   docker compose exec -T db psql -U postgres -d sql_challenge < setup/perf_seed.sql
 --   (Windows PowerShell không có dấu <: xem lệnh cho Windows trong setup/README.md)

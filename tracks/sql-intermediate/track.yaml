@@ -1,0 +1,32 @@
+# Track (lộ trình). Đặc tả đầy đủ: CONTENT-SPECIFICATION §3.1
+# https://github.com/hcmute-dsc/learning-hub-docs/blob/main/docs/product/CONTENT-SPECIFICATION.md
+
+# Khóa của track trong database. KHÔNG BAO GIỜ đổi (đổi là mất tiến độ học).
+uid: 01a23ac7-39a3-7c14-b72a-4ed1736bf808
+slug: sql-intermediate
+title: "SQL trung cấp"
+summary: "Đi tiếp sau SQL cơ bản: subquery, UNION và CASE, window function và CTE đệ quy, rồi nhập xuất dữ liệu và thiết kế database cho đúng. Vẫn trên PostgreSQL 16 với dữ liệu DSC Shop. Cần học xong track SQL cơ bản trước."
+language: vi
+level: intermediate
+estimatedHours: 14
+tags: [sql, postgresql, database]
+outcomes:
+  - "Viết subquery, CTE và truy vấn tương quan, ghép kết quả bằng UNION, INTERSECT, EXCEPT"
+  - "Rẽ nhánh và tổng hợp có điều kiện bằng CASE WHEN"
+  - "Tính xếp hạng, lũy kế, so sánh với dòng trước bằng window function; duyệt dữ liệu dạng cây bằng CTE đệ quy"
+  - "Nhập xuất dữ liệu CSV và thiết kế schema chuẩn hóa, có khóa và ràng buộc"
+maintainers: [github:TienNHM]
+license: MIT
+# Thứ tự trên trang danh sách track (nhỏ đứng trước). Ngay sau sql-30-days (10).
+position: 11
+# Tách từ track sql-30-days (learning-hub-content#58); nội dung gốc từ hcmute-dsc/sql-challenge.
+source: { repo: hcmute-dsc/learning-hub-track-sql-30-days, commit: 0fbf73dea19dcdfd58994df63742620d3b394322 }
+# Cùng bộ file cài đặt với sql-30-days: Docker Compose và dữ liệu DSC Shop.
+downloads:
+  - slug: setup
+    title: "Bộ file cài đặt: Docker Compose và dữ liệu DSC Shop"
+    paths: [docker-compose.yml, setup/]
+modules:
+  - 01-subquery-set-case
+  - 02-window-recursive
+  - 03-data-and-design

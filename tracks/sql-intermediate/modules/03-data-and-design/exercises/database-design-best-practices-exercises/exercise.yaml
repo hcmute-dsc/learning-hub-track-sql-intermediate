@@ -1,0 +1,18 @@
+uid: "4e4ab74f-f8f8-5145-9ac7-9c316babaf41"
+slug: "database-design-best-practices-exercises"
+title: "Bài tập: Thiết kế cơ sở dữ liệu"
+type: "self_check"
+difficulty: "hard"
+lesson: "database-design-best-practices"
+estimatedMinutes: 55
+tags:
+  - "sql"
+authors:
+  - "github:TienNHM"
+license: "MIT"
+spec:
+  checklist:
+    - "Chỉ ra đúng loại quan hệ và vị trí khóa ngoại cho cả 5 cặp bảng ở Bài 1"
+    - "Viết được phụ thuộc hàm và DDL tách bảng đạt 3NF, chạy được trên DSC Shop (Bài 3, 4, 5)"
+    - "Giải thích được vì sao bảng ở Bài 6 đạt 3NF nhưng không đạt BCNF, và tách lên BCNF thì mất gì"
+    - "Cho thấy materialized view ở Bài 7 giữ số cũ tới khi REFRESH"

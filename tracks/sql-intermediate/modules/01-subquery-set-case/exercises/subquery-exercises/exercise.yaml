@@ -1,0 +1,18 @@
+uid: "d286dc00-bfee-5a5d-bd5b-0fed138ce319"
+slug: "subquery-exercises"
+title: "Bài tập: Truy vấn con (subquery) và CTE"
+type: "self_check"
+difficulty: "medium"
+lesson: "subquery"
+estimatedMinutes: 55
+tags:
+  - "sql"
+authors:
+  - "github:TienNHM"
+license: "MIT"
+spec:
+  checklist:
+    - "Câu hỏi \"không có\" viết bằng `NOT EXISTS`, không dùng `NOT IN` trên cột có thể `NULL`"
+    - "Subquery tương quan có điều kiện nối với alias của truy vấn ngoài"
+    - "Truy vấn nhiều bước được tách thành CTE và chạy thử từng bước"
+    - "Kết quả của mình khớp từng con số với đáp án"

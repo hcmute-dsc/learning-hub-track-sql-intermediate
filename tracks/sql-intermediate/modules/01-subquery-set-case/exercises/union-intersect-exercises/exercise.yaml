@@ -1,0 +1,18 @@
+uid: "7234ddc5-3c82-535f-b620-e7c90675610f"
+slug: "union-intersect-exercises"
+title: "Bài tập: UNION, INTERSECT và EXCEPT"
+type: "self_check"
+difficulty: "medium"
+lesson: "union-intersect"
+estimatedMinutes: 55
+tags:
+  - "sql"
+authors:
+  - "github:TienNHM"
+license: "MIT"
+spec:
+  checklist:
+    - "Hai vế có cùng số cột, cùng thứ tự cột và kiểu tương thích"
+    - "Chọn `UNION ALL` khi không cần loại trùng, `UNION` khi thật sự cần"
+    - "`EXCEPT` đặt đúng vế: \"có ở A mà không có ở B\" thì A đứng trước"
+    - "Kết quả của mình khớp từng con số với đáp án, kể cả thứ tự dòng khi đề yêu cầu"

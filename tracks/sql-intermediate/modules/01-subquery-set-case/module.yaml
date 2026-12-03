@@ -1,0 +1,13 @@
+# Chương (module). Đặc tả: CONTENT-SPECIFICATION §3.2
+uid: 01a23b40-1a00-7a11-9c58-000000000001
+slug: subquery-set-case
+title: "Chương 1: Subquery, phép toán tập hợp và CASE"
+summary: "Lồng truy vấn trong truy vấn, ghép kết quả bằng UNION, INTERSECT, EXCEPT, và rẽ nhánh ngay trong câu SELECT bằng CASE WHEN."
+lessons:
+  - 01-subquery
+  - 02-union-intersect
+  - 03-case-when
+exercises:
+  - subquery-exercises
+  - union-intersect-exercises
+  - case-when-exercises

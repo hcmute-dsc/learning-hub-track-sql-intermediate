@@ -1,0 +1,18 @@
+uid: "007fd0ff-4cab-5bd6-ab35-169ae9094f4c"
+slug: "case-when-exercises"
+title: "Bài tập: CASE và tổng hợp có điều kiện"
+type: "self_check"
+difficulty: "medium"
+lesson: "case-when"
+estimatedMinutes: 60
+tags:
+  - "sql"
+authors:
+  - "github:TienNHM"
+license: "MIT"
+spec:
+  checklist:
+    - "Các nhánh `WHEN` xếp đúng thứ tự ưu tiên, nhánh `IS NULL` đứng trước khi cần"
+    - "Tổng hợp có điều kiện dùng `FILTER` hoặc `SUM(CASE ... ELSE 0 END)`"
+    - "Câu `UPDATE` được xem trước bằng `SELECT` và chạy trong `BEGIN ... ROLLBACK`"
+    - "Kết quả của mình khớp từng con số với đáp án"

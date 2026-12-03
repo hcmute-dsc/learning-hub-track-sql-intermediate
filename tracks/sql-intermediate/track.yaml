@@ -8,7 +8,7 @@ title: "SQL trung cấp"
 summary: "Đi tiếp sau SQL cơ bản: subquery, UNION và CASE, window function và CTE đệ quy, rồi nhập xuất dữ liệu và thiết kế database cho đúng. Vẫn trên PostgreSQL 16 với dữ liệu DSC Shop. Cần học xong track SQL cơ bản trước."
 language: vi
 level: intermediate
-estimatedHours: 14
+estimatedHours: 16
 tags: [sql, postgresql, database]
 outcomes:
   - "Viết subquery, CTE và truy vấn tương quan, ghép kết quả bằng UNION, INTERSECT, EXCEPT"

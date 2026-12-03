@@ -1,7 +1,7 @@
 ---
 uid: "5c8090fb-1075-5af9-8068-54c1aa6e9f08"
 slug: "case-when"
-title: "Ngày 13: CASE và tổng hợp có điều kiện"
+title: "CASE và tổng hợp có điều kiện"
 summary: "`CASE` simple/searched, `CASE` trong `SELECT`/`ORDER BY`/`UPDATE`, `SUM(CASE ...)`, `FILTER (WHERE ...)`, pivot đơn giản"
 estimatedMinutes: 65
 objectives:
@@ -27,7 +27,7 @@ license: "MIT"
 - Xoay dữ liệu thành bảng chéo (pivot) đơn giản, ví dụ doanh thu theo tháng và kênh trên cùng một dòng.
 - Tránh được các bẫy: sai thứ tự `WHEN`, `CASE x WHEN NULL`, các nhánh khác kiểu, thiếu `ELSE`.
 
-**Cần biết trước:** [Ngày 3](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9) (NULL và logic ba trị), [Ngày 5](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74), [Ngày 6](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38), [Ngày 9](/lessons/0e099bb5-7564-5554-948b-ae363d597116), [Ngày 11](01-subquery.md) (CTE)
+**Cần biết trước:** [SELECT và WHERE, truy vấn và lọc dữ liệu](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9) (NULL và logic ba trị), [Toán tử, biểu thức và hàm thường dùng](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74), [Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38), [Nhóm dữ liệu với GROUP BY và HAVING](/lessons/0e099bb5-7564-5554-948b-ae363d597116), [Truy vấn con (subquery) và CTE](01-subquery.md) (CTE)
 
 ## 1. CASE là gì
 
@@ -55,7 +55,7 @@ flowchart TD
 Ba điều cần nhớ ngay từ đầu:
 
 - `CASE ... END` là **một biểu thức**, trả về **một giá trị** cho mỗi dòng. Nó không phải câu lệnh điều khiển luồng chạy.
-- Điều kiện cho kết quả `NULL` (chưa biết, theo logic ba trị của [Ngày 3](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9)) được xử lý như sai: chuyển sang `WHEN` tiếp theo.
+- Điều kiện cho kết quả `NULL` (chưa biết, theo logic ba trị của [SELECT và WHERE, truy vấn và lọc dữ liệu](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9)) được xử lý như sai: chuyển sang `WHEN` tiếp theo.
 - Không có `ELSE` mà không điều kiện nào đúng thì kết quả là `NULL`.
 
 ## 2. CASE dạng tìm kiếm (searched CASE)
@@ -169,7 +169,7 @@ ORDER BY stock_quantity, sku;
 
 Nokia 105 4G vừa hết hàng vừa ngừng bán, nhưng chỉ nhận nhãn "Ngừng bán" vì nhánh đó đứng trước. Thứ tự nhánh chính là thứ tự ưu tiên của nghiệp vụ.
 
-`WHERE` ở đây không dùng được alias `canh_bao_kho` ([Ngày 3](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9): `WHERE` chạy trước `SELECT`), nên phải viết lại điều kiện lọc.
+`WHERE` ở đây không dùng được alias `canh_bao_kho` ([SELECT và WHERE, truy vấn và lọc dữ liệu](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9): `WHERE` chạy trước `SELECT`), nên phải viết lại điều kiện lọc.
 
 ## 5. CASE trong ORDER BY: sắp xếp theo thứ tự nghiệp vụ
 
@@ -281,7 +281,7 @@ FROM orders;
 Có hai cách đếm:
 
 - `SUM(CASE WHEN ... THEN 1 ELSE 0 END)`: dòng thỏa góp 1, dòng không thỏa góp 0.
-- `COUNT(CASE WHEN ... THEN 1 END)`: dòng không thỏa nhận `NULL` (vì không có `ELSE`), mà `COUNT(biểu_thức)` bỏ qua `NULL` ([Ngày 8](/lessons/c9682a49-81f9-5338-9ef2-9f02eb33c31e)).
+- `COUNT(CASE WHEN ... THEN 1 END)`: dòng không thỏa nhận `NULL` (vì không có `ELSE`), mà `COUNT(biểu_thức)` bỏ qua `NULL` ([Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](/lessons/c9682a49-81f9-5338-9ef2-9f02eb33c31e)).
 
 Nếu không dùng `CASE`, bạn phải viết ba câu `SELECT COUNT(*) ... WHERE ...` riêng, hoặc `GROUP BY` rồi nhận kết quả theo dòng thay vì theo cột.
 
@@ -318,7 +318,7 @@ ORDER BY channel;
 | offline | 15 | 0 | 0.0 |
 | online | 25 | 3 | 12.0 |
 
-Nhân `100.0` (số thập phân) trước khi chia để tránh phép chia nguyên của [Ngày 5](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74).
+Nhân `100.0` (số thập phân) trước khi chia để tránh phép chia nguyên của [Toán tử, biểu thức và hàm thường dùng](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74).
 
 > **Ghi chú dialect:** MySQL và SQL Server không có `FILTER`; hãy dùng `SUM(CASE ...)`/`COUNT(CASE ...)`, cách này chạy ở mọi hệ quản trị. MySQL còn có hàm `IF(dieu_kien, a, b)` và SQL Server có `IIF(dieu_kien, a, b)` cho trường hợp chỉ có hai nhánh; PostgreSQL không có hai hàm này, chỉ dùng `CASE`.
 
@@ -366,7 +366,7 @@ Tháng 3 không có đơn online nào, nhưng cột `online` vẫn là `0` chứ
 
 `CASE` giúp một câu `UPDATE` áp dụng nhiều quy tắc khác nhau cho từng nhóm dòng. Giả sử shop muốn: tăng giá 5% cho laptop gaming (`category_id = 3`), giảm 10% cho phụ kiện tồn từ 30 cái trở lên (danh mục 10, 11, 12), làm tròn đến nghìn đồng.
 
-Theo quy trình an toàn ở [Ngày 6](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38), luôn **xem trước bằng SELECT** với đúng biểu thức sẽ dùng:
+Theo quy trình an toàn ở [Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38), luôn **xem trước bằng SELECT** với đúng biểu thức sẽ dùng:
 
 ```sql
 SELECT sku, name, category_id, stock_quantity, price AS gia_cu,
@@ -470,7 +470,7 @@ ORDER BY customer_id;
 | 11 | Lý Thanh Mai | NULL | NULL | Chưa rõ |
 | 17 | Châu Ngọc Trâm | NULL | NULL | Chưa rõ |
 
-Muốn bắt `NULL` thì dùng dạng tìm kiếm với `IS NULL`. Với trường hợp đơn giản "thay NULL bằng giá trị mặc định", `COALESCE(city, 'Chưa rõ')` ([Ngày 5](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74)) còn gọn hơn.
+Muốn bắt `NULL` thì dùng dạng tìm kiếm với `IS NULL`. Với trường hợp đơn giản "thay NULL bằng giá trị mặc định", `COALESCE(city, 'Chưa rõ')` ([Toán tử, biểu thức và hàm thường dùng](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74)) còn gọn hơn.
 
 **3. Các nhánh trả về khác kiểu.** Mọi nhánh `THEN`/`ELSE` phải chuyển được về cùng một kiểu:
 
@@ -515,7 +515,7 @@ Quy tắc dễ nhớ: đếm thì dùng `COUNT(*) FILTER (...)` hoặc `COUNT(CA
 
 **5. Quên `WHERE` khi `UPDATE ... SET cot = CASE ...`.** Mọi dòng không khớp nhánh nào rơi vào `ELSE` (hoặc thành `NULL` nếu không có `ELSE`, và vi phạm constraint `NOT NULL` nếu cột có constraint này). Luôn xem trước bằng `SELECT`, giới hạn bằng `WHERE`, và chạy trong `BEGIN`.
 
-**6. Chia cho 0 trong nhánh tính tỷ lệ.** `CASE` không tự bảo vệ phép chia. Mẫu số có thể bằng 0 thì dùng `NULLIF(mau_so, 0)` ([Ngày 5](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74)) để kết quả là `NULL` thay vì lỗi `division by zero`.
+**6. Chia cho 0 trong nhánh tính tỷ lệ.** `CASE` không tự bảo vệ phép chia. Mẫu số có thể bằng 0 thì dùng `NULLIF(mau_so, 0)` ([Toán tử, biểu thức và hàm thường dùng](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74)) để kết quả là `NULL` thay vì lỗi `division by zero`.
 
 ## Bài tập
 

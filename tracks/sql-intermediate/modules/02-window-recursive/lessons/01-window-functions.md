@@ -1,7 +1,7 @@
 ---
 uid: "50e4b038-854f-5f1b-a81e-c5bc4637b19f"
 slug: "recursive-queries-window-functions"
-title: "Ngày 29: Window function và truy vấn đệ quy"
+title: "Window function và truy vấn đệ quy"
 summary: "`ROW_NUMBER`/`RANK`/`DENSE_RANK`/`NTILE`, `SUM`/`AVG OVER`, `PARTITION BY`, frame `ROWS`/`RANGE`, `LAG`/`LEAD`, top-N mỗi nhóm; CTE đệ quy trên cây `categories` và `employees`, chống vòng lặp"
 estimatedMinutes: 120
 objectives:
@@ -27,7 +27,7 @@ license: "MIT"
 - Dùng `LAG`/`LEAD` để so sánh doanh thu tháng này với tháng trước.
 - Viết được CTE đệ quy duyệt cây `categories` và `employees` theo cả hai chiều, có điều kiện dừng và cơ chế chống vòng lặp (mảng đường đi hoặc mệnh đề `CYCLE`).
 
-**Cần biết trước:** [Ngày 5](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74) (DATE_TRUNC, EXTRACT, ROUND), [Ngày 8](/lessons/c9682a49-81f9-5338-9ef2-9f02eb33c31e), [Ngày 9](/lessons/0e099bb5-7564-5554-948b-ae363d597116), [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7) (SELF JOIN trên `employees`), [Ngày 11](../../01-subquery-set-case/lessons/01-subquery.md) (CTE `WITH`).
+**Cần biết trước:** [Toán tử, biểu thức và hàm thường dùng](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74) (DATE_TRUNC, EXTRACT, ROUND), [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](/lessons/c9682a49-81f9-5338-9ef2-9f02eb33c31e), [Nhóm dữ liệu với GROUP BY và HAVING](/lessons/0e099bb5-7564-5554-948b-ae363d597116), [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7) (SELF JOIN trên `employees`), [Truy vấn con (subquery) và CTE](../../01-subquery-set-case/lessons/01-subquery.md) (CTE `WITH`).
 
 Quy ước dùng trong cả bài:
 
@@ -100,7 +100,7 @@ ham(...) OVER (
 - `ORDER BY` trong `OVER`: thứ tự các dòng trong nhóm. Cần cho xếp hạng, lũy kế, LAG/LEAD. Nó không quyết định thứ tự in kết quả, đó vẫn là việc của `ORDER BY` cuối câu.
 - Khung (frame): trong nhóm đã sắp xếp, dòng nào được đưa vào phép tính cho dòng hiện tại. Học kỹ ở [mục 5](#5-khung-frame-rows-và-range).
 
-Ví dụ tính tỷ trọng mỗi đơn trong tổng chi tiêu của khách. Truy vấn dùng một CTE `order_totals` tính tổng tiền từng đơn (CTE đã học ở [Ngày 11](../../01-subquery-set-case/lessons/01-subquery.md)):
+Ví dụ tính tỷ trọng mỗi đơn trong tổng chi tiêu của khách. Truy vấn dùng một CTE `order_totals` tính tổng tiền từng đơn (CTE đã học ở [Truy vấn con (subquery) và CTE](../../01-subquery-set-case/lessons/01-subquery.md)):
 
 ```sql
 WITH order_totals AS (
@@ -138,7 +138,7 @@ ORDER BY customer_id, ngay;
 
 Để ý cột `tong_toan_shop`: 103692500 chỉ là tổng của **khách 1 và 2**, không phải cả shop. Window function chạy **sau** WHERE, nên nó chỉ thấy những dòng còn lại sau khi lọc.
 
-Vị trí của window function trong thứ tự thực thi logic (bổ sung cho sơ đồ ở [Ngày 9](/lessons/0e099bb5-7564-5554-948b-ae363d597116)):
+Vị trí của window function trong thứ tự thực thi logic (bổ sung cho sơ đồ ở [Nhóm dữ liệu với GROUP BY và HAVING](/lessons/0e099bb5-7564-5554-948b-ae363d597116)):
 
 ```text
 FROM → WHERE → GROUP BY → HAVING → window function → SELECT (đặt alias) → DISTINCT → ORDER BY → LIMIT
@@ -404,7 +404,7 @@ ORDER BY thang;
 | ... | ... | ... | ... | ... |
 | 2025-12 | 49661000 | 40762500 | NULL | 21.8 |
 
-(... tổng 12 dòng.) Tháng 1 không có tháng trước nên `LAG` là NULL, và phép tính tăng trưởng cũng NULL theo (NULL lan truyền như đã học ở [Ngày 3](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9)). Con số +2971% của tháng 4 là thật: tháng 3 chỉ có một đơn 1,38 triệu. Đây là lý do báo cáo thật thường xem kèm trung bình trượt chứ không chỉ % tăng trưởng.
+(... tổng 12 dòng.) Tháng 1 không có tháng trước nên `LAG` là NULL, và phép tính tăng trưởng cũng NULL theo (NULL lan truyền như đã học ở [SELECT và WHERE, truy vấn và lọc dữ liệu](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9)). Con số +2971% của tháng 4 là thật: tháng 3 chỉ có một đơn 1,38 triệu. Đây là lý do báo cáo thật thường xem kèm trung bình trượt chứ không chỉ % tăng trưởng.
 
 `LAG` cũng hay dùng kèm `PARTITION BY` để so sánh trong từng nhóm. Số ngày giữa hai lần mua liên tiếp của khách 1 và khách 6:
 
@@ -561,7 +561,7 @@ ORDER BY hang, p.category_id;
 
 ### 11. Ý tưởng: phần neo, phần đệ quy, điều kiện dừng
 
-CTE thường ([Ngày 11](../../01-subquery-set-case/lessons/01-subquery.md)) là một truy vấn có tên. CTE đệ quy là một CTE **tham chiếu tới chính nó**, gồm ba phần:
+CTE thường ([Truy vấn con (subquery) và CTE](../../01-subquery-set-case/lessons/01-subquery.md)) là một truy vấn có tên. CTE đệ quy là một CTE **tham chiếu tới chính nó**, gồm ba phần:
 
 ```text
 WITH RECURSIVE ten_cte AS (
@@ -717,7 +717,7 @@ Sản phẩm chỉ gắn vào danh mục lá, nên "Máy tính" và "Laptop" có
 
 ### 13. Cây nhân viên: sơ đồ tổ chức và chuỗi quản lý
 
-Ở [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7) bạn dùng SELF JOIN để ghép nhân viên với quản lý **trực tiếp**. Muốn đi hết mọi cấp, cần đệ quy. Sơ đồ tổ chức, thụt lề theo cấp:
+Ở [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7) bạn dùng SELF JOIN để ghép nhân viên với quản lý **trực tiếp**. Muốn đi hết mọi cấp, cần đệ quy. Sơ đồ tổ chức, thụt lề theo cấp:
 
 ```sql
 WITH RECURSIVE so_do AS (

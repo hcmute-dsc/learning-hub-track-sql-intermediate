@@ -1,7 +1,7 @@
 ---
 uid: "512c519e-bbb8-5194-a4fa-a48ad1db1338"
 slug: "database-design-best-practices"
-title: "Ngày 27: Thiết kế cơ sở dữ liệu"
+title: "Thiết kế cơ sở dữ liệu"
 summary: "ERD, quan hệ 1-1/1-n/n-n và bảng trung gian, phụ thuộc hàm, chuẩn hóa 1NF/2NF/3NF/BCNF, khi nào phi chuẩn hóa; vì sao DSC Shop được thiết kế như vậy"
 estimatedMinutes: 80
 objectives:
@@ -25,7 +25,7 @@ license: "MIT"
 - Nhận ra bảng vi phạm 1NF, 2NF, 3NF, BCNF và tách bảng để hết vi phạm, kèm DDL đầy đủ.
 - Quyết định khi nào phi chuẩn hóa (lưu sẵn tổng tiền, materialized view) và cái giá phải trả.
 
-**Cần biết trước:** [Ngày 2](/lessons/0bf413e2-4991-569a-96ae-445371b1f1cc) (khóa, ràng buộc), [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7) (JOIN), [Ngày 12](../../01-subquery-set-case/lessons/02-union-intersect.md) (EXCEPT), [Ngày 19](/lessons/95cfcf3a-d50e-5110-9e23-8439de6da65d) (materialized view).
+**Cần biết trước:** [Bảng, kiểu dữ liệu và ràng buộc](/lessons/0bf413e2-4991-569a-96ae-445371b1f1cc) (khóa, ràng buộc), [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7) (JOIN), [UNION, INTERSECT và EXCEPT](../../01-subquery-set-case/lessons/02-union-intersect.md) (EXCEPT), [View và materialized view](/lessons/95cfcf3a-d50e-5110-9e23-8439de6da65d) (materialized view).
 
 > Các ví dụ tạo bảng trong schema riêng `thiet_ke` (và `bai_tap` ở phần bài tập), nên không đụng tới bảng của `shop`. Schema giống một thư mục chứa bảng: `thiet_ke.don_hang` và `shop.orders` là hai bảng khác nhau. Vì `search_path` là `shop, public`, khi làm việc với `thiet_ke` luôn ghi rõ tên schema.
 
@@ -517,7 +517,7 @@ HAVING count(*) > 1;
 | --- | --- | --- |
 | 1 | Laptop | 2 |
 
-Muốn giữ quy tắc này phải dùng trigger ([Ngày 18](/lessons/989b8b1f-0750-5a71-aa0b-21f1ad8cc4d7)). Đây là lý do thực tế thường dừng ở 3NF: tách lên BCNF đôi khi làm mất khả năng kiểm tra một phụ thuộc bằng ràng buộc đơn giản. Hãy cân nhắc từng trường hợp.
+Muốn giữ quy tắc này phải dùng trigger ([Trigger](/lessons/989b8b1f-0750-5a71-aa0b-21f1ad8cc4d7)). Đây là lý do thực tế thường dừng ở 3NF: tách lên BCNF đôi khi làm mất khả năng kiểm tra một phụ thuộc bằng ràng buộc đơn giản. Hãy cân nhắc từng trường hợp.
 
 ## 6. Khi nào phi chuẩn hóa?
 
@@ -545,9 +545,9 @@ Ngược lại, bảng `perf.orders` có sẵn cột `total_amount`: đọc nhan
 | Cách | Khi nào | Cái giá |
 | --- | --- | --- |
 | Tính lúc đọc (JOIN, SUM) | Mặc định, dữ liệu vừa phải | Tốn CPU mỗi lần đọc |
-| Materialized view ([Ngày 19](/lessons/95cfcf3a-d50e-5110-9e23-8439de6da65d)) | Báo cáo chấp nhận số liệu cũ vài phút | Phải `REFRESH` định kỳ |
-| Cột lưu sẵn + trigger ([Ngày 18](/lessons/989b8b1f-0750-5a71-aa0b-21f1ad8cc4d7)) | Đọc cực nhiều, cần số mới ngay | Ghi chậm hơn, logic đồng bộ phức tạp |
-| Bảng/kho riêng cho phân tích (OLAP) | Báo cáo nặng trên dữ liệu lớn ([Ngày 25](/lessons/83a55adc-9121-56fb-8db2-be6597070c95)) | Hệ thống thứ hai phải đồng bộ |
+| Materialized view ([View và materialized view](/lessons/95cfcf3a-d50e-5110-9e23-8439de6da65d)) | Báo cáo chấp nhận số liệu cũ vài phút | Phải `REFRESH` định kỳ |
+| Cột lưu sẵn + trigger ([Trigger](/lessons/989b8b1f-0750-5a71-aa0b-21f1ad8cc4d7)) | Đọc cực nhiều, cần số mới ngay | Ghi chậm hơn, logic đồng bộ phức tạp |
+| Bảng/kho riêng cho phân tích (OLAP) | Báo cáo nặng trên dữ liệu lớn ([SQL và dữ liệu lớn](/lessons/83a55adc-9121-56fb-8db2-be6597070c95)) | Hệ thống thứ hai phải đồng bộ |
 
 Nguyên tắc chung: hệ thống OLTP (xử lý transaction hằng ngày) giữ chuẩn hóa, phần báo cáo (OLAP) có thể phi chuẩn hóa.
 
@@ -563,11 +563,11 @@ Nguyên tắc chung: hệ thống OLTP (xử lý transaction hằng ngày) giữ
 | `orders.shipping_city` tách khỏi `customers.city` | Hai sự thật khác nhau: nơi khách ở và nơi giao đơn này. `customer_id ↛ shipping_city` |
 | `categories.parent_id`, `employees.manager_id` | Cây nhiều cấp bằng quan hệ tự tham chiếu, thay vì cố định số cột cấp 1, cấp 2 |
 | Khóa thay thế `INT IDENTITY` + `UNIQUE` trên `sku`, `email` | Khóa chính ổn định, khóa tự nhiên vẫn không trùng ([mục 4.1](#41-các-loại-khóa)) |
-| `products.attributes` là `JSONB` | Thông số mỗi loại sản phẩm mỗi khác (laptop có CPU, cáp thì không). Cột đa trị này là ngoại lệ có chủ đích với 1NF, chỉ dùng cho dữ liệu không cần ràng buộc chặt ([Ngày 22](/lessons/fb9f69ca-9e06-5127-853e-0386075566c7)) |
-| `NUMERIC(12,0)` cho tiền, `TIMESTAMPTZ` cho thời điểm | Không sai số làm tròn; thời điểm không phụ thuộc múi giờ máy chủ ([Ngày 2](/lessons/0bf413e2-4991-569a-96ae-445371b1f1cc)) |
-| Index trên các khóa ngoại hay JOIN hoặc có dòng cha bị xóa: `orders.customer_id`, `order_items.product_id`, `payments.order_id`, `products.category_id` (`order_items.order_id` đã nằm đầu khóa chính ghép) | PostgreSQL không tự tạo index cho khóa ngoại; JOIN và xóa dòng cha cần nó ([Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910)). Ba khóa ngoại `categories.parent_id`, `employees.manager_id`, `orders.employee_id` **chưa có** index: các bảng này chỉ vài chục dòng nên quét toàn bảng vẫn rẻ. Với dữ liệu thật lớn nên thêm, đây là một bài luyện tốt |
+| `products.attributes` là `JSONB` | Thông số mỗi loại sản phẩm mỗi khác (laptop có CPU, cáp thì không). Cột đa trị này là ngoại lệ có chủ đích với 1NF, chỉ dùng cho dữ liệu không cần ràng buộc chặt ([Làm việc với JSON và JSONB](/lessons/fb9f69ca-9e06-5127-853e-0386075566c7)) |
+| `NUMERIC(12,0)` cho tiền, `TIMESTAMPTZ` cho thời điểm | Không sai số làm tròn; thời điểm không phụ thuộc múi giờ máy chủ ([Bảng, kiểu dữ liệu và ràng buộc](/lessons/0bf413e2-4991-569a-96ae-445371b1f1cc)) |
+| Index trên các khóa ngoại hay JOIN hoặc có dòng cha bị xóa: `orders.customer_id`, `order_items.product_id`, `payments.order_id`, `products.category_id` (`order_items.order_id` đã nằm đầu khóa chính ghép) | PostgreSQL không tự tạo index cho khóa ngoại; JOIN và xóa dòng cha cần nó ([Index](/lessons/5e972586-b489-513f-b017-17ea2a430910)). Ba khóa ngoại `categories.parent_id`, `employees.manager_id`, `orders.employee_id` **chưa có** index: các bảng này chỉ vài chục dòng nên quét toàn bảng vẫn rẻ. Với dữ liệu thật lớn nên thêm, đây là một bài luyện tốt |
 
-Điểm chưa tốt (cố ý để luyện tập): `customers.city` là chữ nhập tay nên có `TP. Hồ Chí Minh`, `TP.HCM`, `đà nẵng`. Đây là vấn đề chất lượng dữ liệu chứ không phải vi phạm dạng chuẩn. Nếu cần báo cáo theo thành phố chính xác, thêm bảng `cities` và cho `customers.city_id` trỏ tới, hoặc ít nhất làm sạch trước khi lưu ([Ngày 5](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74)).
+Điểm chưa tốt (cố ý để luyện tập): `customers.city` là chữ nhập tay nên có `TP. Hồ Chí Minh`, `TP.HCM`, `đà nẵng`. Đây là vấn đề chất lượng dữ liệu chứ không phải vi phạm dạng chuẩn. Nếu cần báo cáo theo thành phố chính xác, thêm bảng `cities` và cho `customers.city_id` trỏ tới, hoặc ít nhất làm sạch trước khi lưu ([Toán tử, biểu thức và hàm thường dùng](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74)).
 
 ## 8. Thực hành tốt
 
@@ -575,11 +575,11 @@ Nguyên tắc chung: hệ thống OLTP (xử lý transaction hằng ngày) giữ
 
 **Chọn kiểu dữ liệu theo ý nghĩa.** Tiền dùng `NUMERIC`, không dùng `FLOAT`. Thời điểm dùng `TIMESTAMPTZ`. Không lưu dữ liệu dẫn xuất dễ cũ: lưu `birth_date`, tính tuổi khi cần bằng `AGE()`, đừng lưu cột `age`.
 
-**Dùng NULL đúng nghĩa.** `NOT NULL` cho cột bắt buộc (tên khách, ngày đặt); cho phép NULL khi giá trị có thể thực sự chưa biết (email, ngày sinh). **Đừng thay NULL bằng giá trị giả** như `0`, `''`, `'1900-01-01'`: `MIN(birth_date)` (ra "khách sinh năm 1900") hay `COUNT(email)` sẽ tính cả giá trị giả và cho kết quả sai. NULL không làm truy vấn chậm, B-tree của PostgreSQL vẫn index được NULL; cái cần nhớ là các bẫy logic của NULL (`= NULL`, `NOT IN` khi có NULL, [Ngày 3](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9) và [11](../../01-subquery-set-case/lessons/01-subquery.md)). `DEFAULT` dành cho giá trị mặc định có thật (`status DEFAULT 'pending'`, `created_at DEFAULT now()`).
+**Dùng NULL đúng nghĩa.** `NOT NULL` cho cột bắt buộc (tên khách, ngày đặt); cho phép NULL khi giá trị có thể thực sự chưa biết (email, ngày sinh). **Đừng thay NULL bằng giá trị giả** như `0`, `''`, `'1900-01-01'`: `MIN(birth_date)` (ra "khách sinh năm 1900") hay `COUNT(email)` sẽ tính cả giá trị giả và cho kết quả sai. NULL không làm truy vấn chậm, B-tree của PostgreSQL vẫn index được NULL; cái cần nhớ là các bẫy logic của NULL (`= NULL`, `NOT IN` khi có NULL, [SELECT và WHERE, truy vấn và lọc dữ liệu](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9) và [Truy vấn con (subquery) và CTE](../../01-subquery-set-case/lessons/01-subquery.md)). `DEFAULT` dành cho giá trị mặc định có thật (`status DEFAULT 'pending'`, `created_at DEFAULT now()`).
 
 **Để database giữ quy tắc.** Khóa ngoại, `UNIQUE`, `CHECK`, `NOT NULL` chặn dữ liệu sai bất kể ứng dụng nào ghi vào. Kiểm tra ở ứng dụng là thêm, không phải thay thế.
 
-**Index có chủ đích.** Index các cột khóa ngoại và cột hay lọc, sắp xếp; mỗi index làm chậm `INSERT`, `UPDATE` ([Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910)). Bảng rất lớn theo thời gian thì cân nhắc partition ([Ngày 25](/lessons/83a55adc-9121-56fb-8db2-be6597070c95)).
+**Index có chủ đích.** Index các cột khóa ngoại và cột hay lọc, sắp xếp; mỗi index làm chậm `INSERT`, `UPDATE` ([Index](/lessons/5e972586-b489-513f-b017-17ea2a430910)). Bảng rất lớn theo thời gian thì cân nhắc partition ([SQL và dữ liệu lớn](/lessons/83a55adc-9121-56fb-8db2-be6597070c95)).
 
 ## Lỗi thường gặp
 

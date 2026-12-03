@@ -163,12 +163,12 @@ Không có cột tổng tiền: đó là dữ liệu dẫn xuất. Nếu muốn 
 
 **Bài 5.** DSC Shop thêm hai tính năng: (a) mỗi khách có nhiều địa chỉ giao hàng, tối đa một địa chỉ mặc định; (b) khách đánh giá sản phẩm từ 1 tới 5 sao, mỗi khách chỉ một đánh giá cho mỗi sản phẩm. Thiết kế bảng (trỏ tới `shop.customers`, `shop.products`) sao cho cơ sở dữ liệu tự chặn dữ liệu sai, rồi thử chèn dữ liệu vi phạm.
 
-> Gợi ý: "Tối đa một địa chỉ mặc định" là `UNIQUE` chỉ áp dụng cho các dòng `is_default`: nghĩ tới partial unique index ([Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910)).
+> Gợi ý: "Tối đa một địa chỉ mặc định" là `UNIQUE` chỉ áp dụng cho các dòng `is_default`: nghĩ tới partial unique index ([Index](/lessons/5e972586-b489-513f-b017-17ea2a430910)).
 
 <details>
 <summary>Đáp án</summary>
 
-(a) là quan hệ 1-n; "tối đa một địa chỉ mặc định" dùng partial unique index ([Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910)). (b) là quan hệ n-n giữa khách và sản phẩm, bảng trung gian `reviews` có khóa chính ghép, chính khóa này giữ quy tắc "một đánh giá mỗi sản phẩm".
+(a) là quan hệ 1-n; "tối đa một địa chỉ mặc định" dùng partial unique index ([Index](/lessons/5e972586-b489-513f-b017-17ea2a430910)). (b) là quan hệ n-n giữa khách và sản phẩm, bảng trung gian `reviews` có khóa chính ghép, chính khóa này giữ quy tắc "một đánh giá mỗi sản phẩm".
 
 ```sql
 DROP SCHEMA IF EXISTS bai_tap CASCADE;
@@ -249,7 +249,7 @@ ORDER BY p.sku;
 | ACC-008 | Cáp USB-C to USB-C 1m | 2 | 4.50 |
 | PHN-003 | Xiaomi Redmi Note 13 | 1 | 3.00 |
 
-Quy tắc "chỉ khách đã mua mới được đánh giá" không diễn đạt được bằng khóa ngoại, vì phải nhìn qua `orders` và `order_items`. Cần trigger ([Ngày 18](/lessons/989b8b1f-0750-5a71-aa0b-21f1ad8cc4d7)) hoặc kiểm tra trong transaction của ứng dụng. Truy vấn tìm đánh giá vi phạm (ở đây trả về 0 dòng):
+Quy tắc "chỉ khách đã mua mới được đánh giá" không diễn đạt được bằng khóa ngoại, vì phải nhìn qua `orders` và `order_items`. Cần trigger ([Trigger](/lessons/989b8b1f-0750-5a71-aa0b-21f1ad8cc4d7)) hoặc kiểm tra trong transaction của ứng dụng. Truy vấn tìm đánh giá vi phạm (ở đây trả về 0 dòng):
 
 ```sql
 SELECT r.customer_id, r.product_id

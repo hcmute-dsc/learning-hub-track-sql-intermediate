@@ -1,7 +1,7 @@
 ---
 uid: "b6103102-58b2-59ef-b904-f6164e82dda0"
 slug: "subquery"
-title: "Ngày 11: Truy vấn con (subquery) và CTE"
+title: "Truy vấn con (subquery) và CTE"
 summary: "Subquery vô hướng, `IN`, `EXISTS`/`NOT EXISTS`, bẫy `NOT IN` với NULL, subquery tương quan, subquery trong `FROM`, CTE `WITH` (không đệ quy)"
 estimatedMinutes: 60
 objectives:
@@ -23,7 +23,7 @@ license: "MIT"
 - Phân biệt được subquery thường (tính một lần) và subquery tương quan (tính lại cho từng dòng ngoài).
 - Viết được subquery trong `FROM` và CTE `WITH` để tổng hợp nhiều bước, ví dụ "khách chi tiêu trên mức trung bình".
 
-**Cần biết trước:** [Ngày 3](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9) (NULL và logic ba trị), [Ngày 8](/lessons/c9682a49-81f9-5338-9ef2-9f02eb33c31e), [Ngày 9](/lessons/0e099bb5-7564-5554-948b-ae363d597116), [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7).
+**Cần biết trước:** [SELECT và WHERE, truy vấn và lọc dữ liệu](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9) (NULL và logic ba trị), [Hàm tổng hợp (COUNT, SUM, AVG, MIN, MAX)](/lessons/c9682a49-81f9-5338-9ef2-9f02eb33c31e), [Nhóm dữ liệu với GROUP BY và HAVING](/lessons/0e099bb5-7564-5554-948b-ae363d597116), [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7).
 
 ## 1. Subquery là gì?
 
@@ -123,7 +123,7 @@ ORDER BY customer_id;
 
 (... tổng 13 dòng)
 
-So với `JOIN` ở [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7): viết bằng `JOIN customers c ... JOIN orders o ... WHERE o.channel = 'offline'` ra 15 dòng, vì khách 1 và khách 2 mỗi người có 2 đơn offline nên tên bị lặp. `IN` chỉ hỏi "có hay không", mỗi khách xuất hiện tối đa một lần. Khi bạn chỉ cần lọc theo bảng khác mà không cần lấy cột của nó, `IN` hoặc `EXISTS` ([mục 5](#5-exists-và-not-exists)) diễn đạt đúng ý hơn `JOIN`.
+So với `JOIN` ở [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7): viết bằng `JOIN customers c ... JOIN orders o ... WHERE o.channel = 'offline'` ra 15 dòng, vì khách 1 và khách 2 mỗi người có 2 đơn offline nên tên bị lặp. `IN` chỉ hỏi "có hay không", mỗi khách xuất hiện tối đa một lần. Khi bạn chỉ cần lọc theo bảng khác mà không cần lấy cột của nó, `IN` hoặc `EXISTS` ([mục 5](#5-exists-và-not-exists)) diễn đạt đúng ý hơn `JOIN`.
 
 `ANY` và `ALL` đi kèm toán tử so sánh:
 
@@ -188,7 +188,7 @@ ORDER BY p.category_id, p.price DESC;
 
 <small>File gốc: [nền sáng](../../../assets/diagrams/subquery/tuong-quan-tung-dong.html) · [nền tối](../../../assets/diagrams/subquery/tuong-quan-tung-dong-dark.html)</small>
 
-"Tính lại cho từng dòng" là cách hiểu kết quả, không phải cam kết về cách chạy. Bộ tối ưu của PostgreSQL có thể viết lại câu lệnh (ví dụ biến nó thành JOIN) để chạy nhanh hơn, và kết quả vẫn y như vậy. Bạn sẽ xem database thật sự làm gì bằng `EXPLAIN` ở [Ngày 20](/lessons/bbcd36c9-a5cb-59d9-b3fb-91978307dd3f). Với bảng lớn, một subquery tương quan trong `SELECT` có thể chậm thật, vì nó dễ bị chạy lại cho từng dòng.
+"Tính lại cho từng dòng" là cách hiểu kết quả, không phải cam kết về cách chạy. Bộ tối ưu của PostgreSQL có thể viết lại câu lệnh (ví dụ biến nó thành JOIN) để chạy nhanh hơn, và kết quả vẫn y như vậy. Bạn sẽ xem database thật sự làm gì bằng `EXPLAIN` ở [Đọc kế hoạch thực thi với EXPLAIN](/lessons/bbcd36c9-a5cb-59d9-b3fb-91978307dd3f). Với bảng lớn, một subquery tương quan trong `SELECT` có thể chậm thật, vì nó dễ bị chạy lại cho từng dòng.
 
 Subquery tương quan trong `SELECT` rất tiện để thêm cột "tính theo từng dòng". Số đơn và ngày đơn gần nhất của mỗi khách:
 
@@ -212,7 +212,7 @@ ORDER BY c.customer_id;
 | 17 | Châu Ngọc Trâm | 0 | NULL |
 | 18 | Mai Đức Uy | 2 | 2026-08-08 |
 
-Khác với `LEFT JOIN` + `GROUP BY` ở [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7), ở đây `COUNT(*)` ra đúng 0 cho khách chưa mua, vì subquery đếm các đơn khớp, mà không có đơn nào khớp.
+Khác với `LEFT JOIN` + `GROUP BY` ở [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7), ở đây `COUNT(*)` ra đúng 0 cho khách chưa mua, vì subquery đếm các đơn khớp, mà không có đơn nào khớp.
 
 ## 5. EXISTS và NOT EXISTS
 
@@ -255,7 +255,7 @@ ORDER BY c.customer_id;
 | 16 | Tạ Quang Sơn |
 | 17 | Châu Ngọc Trâm |
 
-Kết quả giống anti-join `LEFT JOIN ... WHERE o.order_id IS NULL` ở [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7). Hai cách đều đúng; `NOT EXISTS` đọc gần với câu hỏi tiếng Việt hơn và không có bẫy NULL như `NOT IN` ở mục tiếp theo.
+Kết quả giống anti-join `LEFT JOIN ... WHERE o.order_id IS NULL` ở [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7). Hai cách đều đúng; `NOT EXISTS` đọc gần với câu hỏi tiếng Việt hơn và không có bẫy NULL như `NOT IN` ở mục tiếp theo.
 
 ## 6. Bẫy NOT IN gặp NULL
 
@@ -280,7 +280,7 @@ Không lỗi, nhưng 0 dòng. Trong khi rõ ràng giám đốc chưa bán đơn 
 TRUE    AND  UNKNOWN    AND  TRUE    AND ...   →  UNKNOWN
 ```
 
-`1 <> NULL` không phải TRUE mà là UNKNOWN (logic ba trị, [Ngày 3](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9)). `TRUE AND UNKNOWN` là UNKNOWN, và `WHERE` chỉ giữ dòng có điều kiện TRUE. Chỉ cần danh sách có một NULL, `NOT IN` không bao giờ ra TRUE, mọi dòng đều bị loại.
+`1 <> NULL` không phải TRUE mà là UNKNOWN (logic ba trị, [SELECT và WHERE, truy vấn và lọc dữ liệu](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9)). `TRUE AND UNKNOWN` là UNKNOWN, và `WHERE` chỉ giữ dòng có điều kiện TRUE. Chỉ cần danh sách có một NULL, `NOT IN` không bao giờ ra TRUE, mọi dòng đều bị loại.
 
 Hai cách sửa:
 
@@ -311,7 +311,7 @@ Cách 2 đúng hôm nay nhưng dễ quên khi viết câu mới. Hãy tập thó
 
 ## 7. Subquery trong FROM: derived table
 
-Subquery trả về một bảng thì đặt được vào `FROM`, như một bảng bình thường. Nó được gọi là derived table (bảng dẫn xuất). Cách này dùng khi cần tổng hợp hai lần, việc mà một câu `GROUP BY` không làm được (bạn đã gặp ở [Bài tập 9](/exercises/a9caf6b4-890c-5d9e-b406-f33ec0de9ad0) của [Ngày 9](/lessons/0e099bb5-7564-5554-948b-ae363d597116)).
+Subquery trả về một bảng thì đặt được vào `FROM`, như một bảng bình thường. Nó được gọi là derived table (bảng dẫn xuất). Cách này dùng khi cần tổng hợp hai lần, việc mà một câu `GROUP BY` không làm được (bạn đã gặp ở [Bài tập 9](/exercises/a9caf6b4-890c-5d9e-b406-f33ec0de9ad0) của [Nhóm dữ liệu với GROUP BY và HAVING](/lessons/0e099bb5-7564-5554-948b-ae363d597116)).
 
 Trung bình mỗi khách (đã mua) có bao nhiêu đơn? Bước 1 đếm đơn của từng khách, bước 2 lấy trung bình của các con số đó:
 
@@ -327,7 +327,7 @@ FROM (SELECT customer_id, COUNT(*) AS so_don
 | --- | --- |
 | 2.50 | 5 |
 
-`AS t` đặt tên cho derived table. Truy vấn ngoài dùng các cột của nó (`so_don`) như cột của một bảng thật. Bạn cũng có thể JOIN derived table với bảng khác, như cách sửa lỗi nhân dòng ở [mục 10 của Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7#10-bẫy-2-join-hai-bảng-con-rồi-sum-bị-nhân-dòng).
+`AS t` đặt tên cho derived table. Truy vấn ngoài dùng các cột của nó (`so_don`) như cột của một bảng thật. Bạn cũng có thể JOIN derived table với bảng khác, như cách sửa lỗi nhân dòng ở [mục 10 của bài JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7#10-bẫy-2-join-hai-bảng-con-rồi-sum-bị-nhân-dòng).
 
 > **Ghi chú dialect:** PostgreSQL từ bản 16 cho phép bỏ alias của subquery trong `FROM`. MySQL, SQL Server và PostgreSQL bản cũ hơn bắt buộc phải có alias (MySQL báo lỗi `Every derived table must have its own alias`). Luôn đặt alias để câu lệnh chạy được ở mọi nơi và dễ đọc.
 
@@ -345,7 +345,7 @@ ten_buoc_2 AS (
 SELECT ... FROM ten_buoc_2 ...;
 ```
 
-Mỗi CTE giống một bảng có tên, chỉ tồn tại trong câu lệnh đó (khác với `TEMP TABLE` ở [Ngày 24](../../03-data-and-design/lessons/01-import-export-data.md), sống đến hết phiên làm việc). CTE sau dùng được CTE trước, và truy vấn chính dùng được tất cả.
+Mỗi CTE giống một bảng có tên, chỉ tồn tại trong câu lệnh đó (khác với `TEMP TABLE` ở [Nhập và xuất dữ liệu với CSV](../../03-data-and-design/lessons/01-import-export-data.md), sống đến hết phiên làm việc). CTE sau dùng được CTE trước, và truy vấn chính dùng được tất cả.
 
 Câu hỏi: "khách nào có tổng chi tiêu cao hơn mức chi tiêu trung bình của các khách?". Ba bước:
 
@@ -391,11 +391,11 @@ ORDER BY ct.tong_chi DESC;
 Hai điểm đáng chú ý:
 
 - `chi_tieu` được dùng hai lần: một lần trong `FROM`, một lần trong subquery vô hướng `(SELECT AVG(tong_chi) FROM chi_tieu)`. Viết bằng subquery trong `FROM` thì bạn phải chép nguyên đoạn tính chi tiêu hai lần.
-- `tien_don` tổng hợp `order_items` về mỗi đơn một dòng trước khi JOIN, đúng nguyên tắc tránh nhân dòng của [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7).
+- `tien_don` tổng hợp `order_items` về mỗi đơn một dòng trước khi JOIN, đúng nguyên tắc tránh nhân dòng của [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7).
 
 Cách đọc và gỡ lỗi CTE: chạy từng bước. Thay truy vấn chính bằng `SELECT * FROM tien_don` để xem bước 1 đã đúng chưa, rồi mới sang bước 2.
 
-CTE trong bài này là CTE thường (không đệ quy). `WITH RECURSIVE` để đi trên cây danh mục, cây nhân viên sẽ học ở [Ngày 29](../../02-window-recursive/lessons/01-window-functions.md).
+CTE trong bài này là CTE thường (không đệ quy). `WITH RECURSIVE` để đi trên cây danh mục, cây nhân viên sẽ học ở [Window function và truy vấn đệ quy](../../02-window-recursive/lessons/01-window-functions.md).
 
 ## 9. Chọn cách nào?
 
@@ -408,9 +408,9 @@ Cùng một câu hỏi thường viết được bằng nhiều cách. Gợi ý 
 | Lọc theo "không tồn tại ở bảng khác" | `NOT EXISTS` (tránh `NOT IN`) |
 | Cần lấy cột của bảng khác để hiển thị | `JOIN` |
 | Tổng hợp hai lần, hoặc nhiều bước | CTE `WITH` (hoặc subquery trong `FROM`) |
-| So sánh mỗi dòng với nhóm của chính nó | Subquery tương quan (sau này: window function, [Ngày 29](../../02-window-recursive/lessons/01-window-functions.md)) |
+| So sánh mỗi dòng với nhóm của chính nó | Subquery tương quan (sau này: window function, [Window function và truy vấn đệ quy](../../02-window-recursive/lessons/01-window-functions.md)) |
 
-Về tốc độ: PostgreSQL thường tự viết lại `IN`, `EXISTS` thành phép JOIN tương đương, nên đừng chọn cách viết vì lời đồn "cái này nhanh hơn". Viết cho đúng và dễ đọc trước, đo bằng `EXPLAIN ANALYZE` khi cần ([Ngày 20](/lessons/bbcd36c9-a5cb-59d9-b3fb-91978307dd3f), [Ngày 28](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113)).
+Về tốc độ: PostgreSQL thường tự viết lại `IN`, `EXISTS` thành phép JOIN tương đương, nên đừng chọn cách viết vì lời đồn "cái này nhanh hơn". Viết cho đúng và dễ đọc trước, đo bằng `EXPLAIN ANALYZE` khi cần ([Đọc kế hoạch thực thi với EXPLAIN](/lessons/bbcd36c9-a5cb-59d9-b3fb-91978307dd3f), [Tối ưu truy vấn](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113)).
 
 ## Lỗi thường gặp
 

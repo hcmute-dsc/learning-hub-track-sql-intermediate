@@ -47,7 +47,7 @@ psql -U postgres -d sql_challenge -f setup/init/01_schema.sql -f setup/init/02_s
 
 ### Dữ liệu lớn cho các bài hiệu năng
 
-Ngày 04 (đo phân trang), 15, 19, 20, 21, 25 và 28 cần dữ liệu đủ lớn để thấy khác biệt khi có và không có index. File [perf_seed.sql](perf_seed.sql) tạo schema `perf` với 100.000 khách và 1.000.000 đơn hàng (mất khoảng 10 giây):
+Các bài hiệu năng (“ORDER BY và LIMIT” phần đo phân trang, “Index”, “View và materialized view”, “Đọc kế hoạch thực thi với EXPLAIN”, ôn tập database objects, “SQL và dữ liệu lớn”, “Tối ưu truy vấn”) cần dữ liệu đủ lớn để thấy khác biệt khi có và không có index. File [perf_seed.sql](perf_seed.sql) tạo schema `perf` với 100.000 khách và 1.000.000 đơn hàng (mất khoảng 10 giây):
 
 Với Docker, chạy ở thư mục `sql-30-days`. PowerShell không có dấu `<` để đẩy nội dung file vào lệnh, nên trên Windows ta chép file vào container rồi cho `psql` đọc file đó:
 

@@ -1,7 +1,7 @@
 ---
 uid: "39d4404e-bf8b-5a8c-a295-9d8a51366f8c"
 slug: "union-intersect"
-title: "Ngày 12: UNION, INTERSECT và EXCEPT"
+title: "UNION, INTERSECT và EXCEPT"
 summary: "`UNION`, `UNION ALL`, `INTERSECT`, `EXCEPT` (và bản `ALL`), quy tắc số cột và kiểu, `ORDER BY` ở cuối"
 estimatedMinutes: 60
 objectives:
@@ -27,11 +27,11 @@ license: "MIT"
 - Áp dụng đúng quy tắc số cột, kiểu dữ liệu, tên cột và vị trí `ORDER BY` khi kết hợp truy vấn.
 - Chọn giữa `EXCEPT`, `NOT EXISTS` và `LEFT JOIN ... IS NULL` cho câu hỏi "có ở A nhưng không có ở B".
 
-**Cần biết trước:** [Ngày 9](/lessons/0e099bb5-7564-5554-948b-ae363d597116), [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7), [Ngày 11](01-subquery.md) (CTE `WITH`)
+**Cần biết trước:** [Nhóm dữ liệu với GROUP BY và HAVING](/lessons/0e099bb5-7564-5554-948b-ae363d597116), [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7), [Truy vấn con (subquery) và CTE](01-subquery.md) (CTE `WITH`)
 
 ## 1. Ghép theo chiều dọc khác gì ghép theo chiều ngang
 
-Ở [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7), `JOIN` đặt dòng của bảng này cạnh dòng của bảng kia: kết quả có **thêm cột**. Phép toán tập hợp làm việc khác: nó chạy hai câu `SELECT` độc lập rồi xếp kết quả của câu sau **bên dưới** kết quả câu trước: kết quả có **thêm dòng**.
+Ở [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7), `JOIN` đặt dòng của bảng này cạnh dòng của bảng kia: kết quả có **thêm cột**. Phép toán tập hợp làm việc khác: nó chạy hai câu `SELECT` độc lập rồi xếp kết quả của câu sau **bên dưới** kết quả câu trước: kết quả có **thêm dòng**.
 
 ```mermaid
 flowchart LR
@@ -112,11 +112,11 @@ ORDER BY city NULLS FIRST;
 | TP.HCM |
 | TP. Hồ Chí Minh |
 
-Có nhiều khách và nhiều đơn mang `NULL`, nhưng kết quả chỉ còn một dòng `NULL`. Đây là chỗ khác với phép so sánh `=` ở [Ngày 3](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9) (`NULL = NULL` không đúng): khi loại trùng, `UNION`, `INTERSECT`, `EXCEPT` và `DISTINCT` đều coi các `NULL` là "giống nhau". Kết quả cũng cho thấy `UNION` không "làm sạch" dữ liệu: `đà nẵng` và `Đà Nẵng` vẫn là hai dòng vì chuỗi khác nhau.
+Có nhiều khách và nhiều đơn mang `NULL`, nhưng kết quả chỉ còn một dòng `NULL`. Đây là chỗ khác với phép so sánh `=` ở [SELECT và WHERE, truy vấn và lọc dữ liệu](/lessons/b15db38a-ed7f-50ec-9ddf-d434c88184c9) (`NULL = NULL` không đúng): khi loại trùng, `UNION`, `INTERSECT`, `EXCEPT` và `DISTINCT` đều coi các `NULL` là "giống nhau". Kết quả cũng cho thấy `UNION` không "làm sạch" dữ liệu: `đà nẵng` và `Đà Nẵng` vẫn là hai dòng vì chuỗi khác nhau.
 
 ## 4. Bốn phép toán trên cùng một câu hỏi
 
-Để so sánh các phép toán, ta dùng một câu hỏi xuyên suốt: **sản phẩm nào bán qua kênh online, sản phẩm nào bán qua kênh offline?** CTE `ban_hang` ([Ngày 11](01-subquery.md)) trả mỗi dòng hàng một dòng, kèm kênh của đơn:
+Để so sánh các phép toán, ta dùng một câu hỏi xuyên suốt: **sản phẩm nào bán qua kênh online, sản phẩm nào bán qua kênh offline?** CTE `ban_hang` ([Truy vấn con (subquery) và CTE](01-subquery.md)) trả mỗi dòng hàng một dòng, kèm kênh của đơn:
 
 ```sql
 WITH ban_hang AS (
@@ -327,7 +327,7 @@ SELECT full_name FROM employees;
 ERROR:  UNION types integer and character varying cannot be matched
 ```
 
-Muốn ghép thì đổi kiểu rõ ràng bằng `::` ([Ngày 5](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74)):
+Muốn ghép thì đổi kiểu rõ ràng bằng `::` ([Toán tử, biểu thức và hàm thường dùng](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74)):
 
 ```sql
 SELECT customer_id::text AS ma FROM customers WHERE customer_id <= 2
@@ -411,7 +411,7 @@ Dùng `UNION ALL` vì một sự kiện đặt đơn và một sự kiện thanh
 
 ## 8. EXCEPT, NOT EXISTS hay LEFT JOIN?
 
-Câu hỏi "khách nào chưa từng đặt đơn" có ít nhất ba cách viết (hai cách sau đã học ở [Ngày 10](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7) và [11](01-subquery.md)):
+Câu hỏi "khách nào chưa từng đặt đơn" có ít nhất ba cách viết (hai cách sau đã học ở [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7) và [Truy vấn con (subquery) và CTE](01-subquery.md)):
 
 ```sql
 SELECT customer_id FROM customers
@@ -437,7 +437,7 @@ ORDER BY c.customer_id;
 | 16 | Tạ Quang Sơn | 2025-11-20 |
 | 17 | Châu Ngọc Trâm | 2026-01-15 |
 
-`EXCEPT` gọn khi bạn chỉ cần so sánh đúng các cột chung của hai bên. Nhưng nó chỉ trả về các cột đem ra so sánh: muốn có thêm tên, ngày đăng ký thì phải JOIN ngược lại `customers`. Nếu đưa luôn `full_name` vào cả hai vế, bạn lại phải JOIN `orders` với `customers` ở vế phải. `NOT EXISTS` linh hoạt hơn vì so sánh theo khóa nhưng vẫn lấy được mọi cột của `customers`. Khác với `NOT IN`, cả `EXCEPT` lẫn `NOT EXISTS` đều không bị bẫy `NULL` của [Ngày 11](01-subquery.md).
+`EXCEPT` gọn khi bạn chỉ cần so sánh đúng các cột chung của hai bên. Nhưng nó chỉ trả về các cột đem ra so sánh: muốn có thêm tên, ngày đăng ký thì phải JOIN ngược lại `customers`. Nếu đưa luôn `full_name` vào cả hai vế, bạn lại phải JOIN `orders` với `customers` ở vế phải. `NOT EXISTS` linh hoạt hơn vì so sánh theo khóa nhưng vẫn lấy được mọi cột của `customers`. Khác với `NOT IN`, cả `EXCEPT` lẫn `NOT EXISTS` đều không bị bẫy `NULL` của [Truy vấn con (subquery) và CTE](01-subquery.md).
 
 ## Lỗi thường gặp
 
@@ -467,7 +467,7 @@ Câu đúng trả 26 dòng.
 
 **5. Đảo vế `EXCEPT`.** "Bán online nhưng chưa bán offline" và "bán offline nhưng chưa bán online" là hai câu hỏi khác nhau. Đọc to câu hỏi, vế đứng trước chữ "nhưng không" là vế trái.
 
-**6. Kỳ vọng `UNION` làm sạch dữ liệu.** `UNION` so khớp chính xác từng ký tự, nên `Đà Nẵng` và `đà nẵng` vẫn là hai dòng. Muốn gộp thì chuẩn hóa trước ([Ngày 5](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74), và `CASE` ở [Ngày 13](03-case-when.md)).
+**6. Kỳ vọng `UNION` làm sạch dữ liệu.** `UNION` so khớp chính xác từng ký tự, nên `Đà Nẵng` và `đà nẵng` vẫn là hai dòng. Muốn gộp thì chuẩn hóa trước ([Toán tử, biểu thức và hàm thường dùng](/lessons/de89fcae-5bd8-5bd5-8b30-4fc728d5be74), và `CASE` ở [CASE và tổng hợp có điều kiện](03-case-when.md)).
 
 ## Bài tập
 
@@ -486,4 +486,4 @@ Phần bài tập của bài này nằm ở bài tập [**Bài tập: UNION, INT
 ## Đọc thêm
 
 - [PostgreSQL: Combining Queries (UNION, INTERSECT, EXCEPT)](https://www.postgresql.org/docs/16/queries-union.html)
-- [Ngày 10: JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7) để so sánh ghép ngang và ghép dọc, và [Ngày 11: Subquery](01-subquery.md) cho `NOT EXISTS`.
+- [Kết hợp nhiều bảng với JOIN](/lessons/ec9b758d-47df-55b9-bece-b913cdda65f7) để so sánh ghép ngang và ghép dọc, và [Truy vấn con (subquery) và CTE](01-subquery.md) cho `NOT EXISTS`.

@@ -181,12 +181,12 @@ COMMIT;
 
 **Bài 6.** Sao lưu bảng `customers` ra CSV rồi nạp lại vào bảng mới `customers_restore` có cùng cấu trúc. Chứng minh hai bảng giống hệt nhau, kể cả các giá trị NULL.
 
-> Gợi ý: `CREATE TABLE ... (LIKE customers)` tạo bảng cùng cấu trúc; so hai bảng bằng `EXCEPT` ([Ngày 12](../../../01-subquery-set-case/lessons/02-union-intersect.md)).
+> Gợi ý: `CREATE TABLE ... (LIKE customers)` tạo bảng cùng cấu trúc; so hai bảng bằng `EXCEPT` ([UNION, INTERSECT và EXCEPT](../../../01-subquery-set-case/lessons/02-union-intersect.md)).
 
 <details>
 <summary>Đáp án</summary>
 
-`CREATE TABLE ... (LIKE customers)` tạo bảng cùng cột và kiểu dữ liệu (không kèm IDENTITY), nên nạp được cả cột `customer_id`. So sánh hai chiều bằng `EXCEPT` ([Ngày 12](../../../01-subquery-set-case/lessons/02-union-intersect.md)): nếu không có dòng nào khác nhau thì hai bảng giống nhau.
+`CREATE TABLE ... (LIKE customers)` tạo bảng cùng cột và kiểu dữ liệu (không kèm IDENTITY), nên nạp được cả cột `customer_id`. So sánh hai chiều bằng `EXCEPT` ([UNION, INTERSECT và EXCEPT](../../../01-subquery-set-case/lessons/02-union-intersect.md)): nếu không có dòng nào khác nhau thì hai bảng giống nhau.
 
 ```sql
 \copy customers TO '/data/customers_backup.csv' WITH (FORMAT csv, HEADER true)
@@ -224,7 +224,7 @@ SELECT count(*) AS khac_nhau FROM (
 <details>
 <summary>Đáp án</summary>
 
-Bỏ điều kiện `SKU đã có trong shop` khỏi bước 3, và dùng UPSERT `ON CONFLICT (sku) DO UPDATE` ([Ngày 6](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38)) ở bước 4. Trong `DO UPDATE`, `EXCLUDED` là dòng định chèn, `products` là dòng đang có.
+Bỏ điều kiện `SKU đã có trong shop` khỏi bước 3, và dùng UPSERT `ON CONFLICT (sku) DO UPDATE` ([Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38)) ở bước 4. Trong `DO UPDATE`, `EXCLUDED` là dòng định chèn, `products` là dòng đang có.
 
 ```sql
 UPDATE stg_supplier_products s

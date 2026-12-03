@@ -1,7 +1,7 @@
 ---
 uid: "ada96cdb-e128-5ebe-bdce-6f1352293248"
 slug: "import-export-data"
-title: "Ngày 24: Nhập và xuất dữ liệu với CSV"
+title: "Nhập và xuất dữ liệu với CSV"
 summary: "`COPY` và `\\copy`, CSV (header, delimiter, encoding), xử lý dòng lỗi qua bảng staging, xuất kết quả truy vấn; file mẫu trong `setup/data`"
 estimatedMinutes: 95
 objectives:
@@ -25,7 +25,7 @@ license: "MIT"
 - Nạp một file "bẩn" vào bảng staging, kiểm tra từng dòng bằng SQL, đưa dòng hợp lệ vào bảng thật và xuất danh sách dòng lỗi.
 - Xuất kết quả một truy vấn bất kỳ ra file CSV mở được bằng Excel.
 
-**Cần biết trước:** [Ngày 6](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38) (INSERT ... SELECT, UPDATE ... FROM, ON CONFLICT), [Ngày 13](../../01-subquery-set-case/lessons/03-case-when.md) (CASE, FILTER), [Ngày 16](/lessons/84a63e85-799f-5df7-8158-499d77fbdcb4) (transaction).
+**Cần biết trước:** [Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38) (INSERT ... SELECT, UPDATE ... FROM, ON CONFLICT), [CASE và tổng hợp có điều kiện](../../01-subquery-set-case/lessons/03-case-when.md) (CASE, FILTER), [Transaction và ACID](/lessons/84a63e85-799f-5df7-8158-499d77fbdcb4) (transaction).
 
 ## File mẫu dùng trong bài
 
@@ -197,7 +197,7 @@ ACC-004;7490000
 TAB-001;15990000
 ```
 
-File này không chứa sản phẩm mới mà chứa giá mới. Cách làm: nạp vào một bảng tạm (`TEMP TABLE`, tự mất khi đóng phiên), xem trước, rồi `UPDATE ... FROM` ([Ngày 6](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38)):
+File này không chứa sản phẩm mới mà chứa giá mới. Cách làm: nạp vào một bảng tạm (`TEMP TABLE`, tự mất khi đóng phiên), xem trước, rồi `UPDATE ... FROM` ([Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38)):
 
 ```sql
 CREATE TEMP TABLE price_update (
@@ -388,7 +388,7 @@ FROM stg_supplier_products;
 | --- | --- |
 | 5 | 6 |
 
-**Bước 4: đưa dòng hợp lệ vào bảng thật.** `INSERT ... SELECT` ([Ngày 6](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38)), JOIN với `categories` để đổi tên danh mục thành `category_id`, ép kiểu từ TEXT sang kiểu thật. Bọc trong transaction để nếu có gì bất ngờ thì không nạp nửa chừng:
+**Bước 4: đưa dòng hợp lệ vào bảng thật.** `INSERT ... SELECT` ([Thêm, sửa, xóa dữ liệu (INSERT, UPDATE, DELETE)](/lessons/5eb7d481-4759-506f-a92d-0aecb0093d38)), JOIN với `categories` để đổi tên danh mục thành `category_id`, ép kiểu từ TEXT sang kiểu thật. Bọc trong transaction để nếu có gì bất ngờ thì không nạp nửa chừng:
 
 ```sql
 BEGIN;
@@ -540,7 +540,7 @@ print(df.head(3))
 2  2025-03       1    1380000
 ```
 
-Mã hóa `utf-8-sig` thêm 3 byte BOM ở đầu file, đủ để Excel nhận ra UTF-8 khi nhấp đúp. Cách kết nối từ Python xem lại [Ngày 23](/lessons/0b4131f9-7ef0-5b68-b628-ea29ac9fb40d).
+Mã hóa `utf-8-sig` thêm 3 byte BOM ở đầu file, đủ để Excel nhận ra UTF-8 khi nhấp đúp. Cách kết nối từ Python xem lại [Kết nối SQL từ ứng dụng](/lessons/0b4131f9-7ef0-5b68-b628-ea29ac9fb40d).
 
 ## Lỗi thường gặp
 

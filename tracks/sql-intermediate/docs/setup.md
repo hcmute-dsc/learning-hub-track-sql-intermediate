@@ -29,7 +29,7 @@ Lần đầu Docker tải image nên mất vài phút. Xong, bạn có:
 
 **Cách 2: cài PostgreSQL trực tiếp**, khi máy không chạy được Docker. Các bước nằm trong file [setup/README.md](../setup/README.md) của bộ file cài đặt.
 
-File [setup/README.md](../setup/README.md) còn có: nạp dữ liệu lớn cho các bài hiệu năng (cần từ [Ngày 4](/lessons/e6b0c5cb-4ad5-5d35-b580-b089b579b24b), chậm nhất trước [Ngày 15](/lessons/5e972586-b489-513f-b017-17ea2a430910)), cách đưa dữ liệu về trạng thái gốc khi lỡ sửa hỏng, và mô tả các bảng của DSC Shop.
+File [setup/README.md](../setup/README.md) còn có: nạp dữ liệu lớn cho các bài hiệu năng (cần từ [ORDER BY và LIMIT, sắp xếp và phân trang](/lessons/e6b0c5cb-4ad5-5d35-b580-b089b579b24b), chậm nhất trước [Index](/lessons/5e972586-b489-513f-b017-17ea2a430910)), cách đưa dữ liệu về trạng thái gốc khi lỡ sửa hỏng, và mô tả các bảng của DSC Shop.
 
 ## 4. Tự kiểm tra
 
@@ -37,7 +37,7 @@ File [setup/README.md](../setup/README.md) còn có: nạp dữ liệu lớn cho
 docker compose exec db psql -U postgres -d sql_challenge -c "SELECT version();"
 ```
 
-Thấy dòng bắt đầu bằng `PostgreSQL 16` là xong. [Ngày 1](/lessons/cede657f-6c2f-5ddd-b27d-f5b9f8933690) sẽ giải thích từng công cụ.
+Thấy dòng bắt đầu bằng `PostgreSQL 16` là xong. [Giới thiệu SQL, RDBMS và môi trường thực hành](/lessons/cede657f-6c2f-5ddd-b27d-f5b9f8933690) sẽ giải thích từng công cụ.
 
 ## 5. Khi bị lỗi
 

@@ -5,5 +5,7 @@ title: "Window function và CTE đệ quy"
 summary: "Tính xếp hạng, lũy kế, so với dòng trước mà không gộp dòng; duyệt dữ liệu dạng cây như danh mục và sơ đồ tổ chức bằng CTE đệ quy."
 lessons:
   - 01-window-functions
+  - 02-recursive-cte
 exercises:
-  - recursive-queries-window-functions-exercises
+  - window-functions-exercises
+  - recursive-cte-exercises

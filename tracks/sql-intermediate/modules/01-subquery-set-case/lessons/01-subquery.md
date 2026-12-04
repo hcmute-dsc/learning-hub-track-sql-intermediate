@@ -395,7 +395,7 @@ Hai điểm đáng chú ý:
 
 Cách đọc và gỡ lỗi CTE: chạy từng bước. Thay truy vấn chính bằng `SELECT * FROM tien_don` để xem bước 1 đã đúng chưa, rồi mới sang bước 2.
 
-CTE trong bài này là CTE thường (không đệ quy). `WITH RECURSIVE` để đi trên cây danh mục, cây nhân viên sẽ học ở [Window function và truy vấn đệ quy](../../02-window-recursive/lessons/01-window-functions.md).
+CTE trong bài này là CTE thường (không đệ quy). `WITH RECURSIVE` để đi trên cây danh mục, cây nhân viên sẽ học ở [CTE đệ quy](../../02-window-recursive/lessons/02-recursive-cte.md).
 
 ## 9. Chọn cách nào?
 
@@ -408,7 +408,7 @@ Cùng một câu hỏi thường viết được bằng nhiều cách. Gợi ý 
 | Lọc theo "không tồn tại ở bảng khác" | `NOT EXISTS` (tránh `NOT IN`) |
 | Cần lấy cột của bảng khác để hiển thị | `JOIN` |
 | Tổng hợp hai lần, hoặc nhiều bước | CTE `WITH` (hoặc subquery trong `FROM`) |
-| So sánh mỗi dòng với nhóm của chính nó | Subquery tương quan (sau này: window function, [Window function và truy vấn đệ quy](../../02-window-recursive/lessons/01-window-functions.md)) |
+| So sánh mỗi dòng với nhóm của chính nó | Subquery tương quan (sau này: window function, [Window function](../../02-window-recursive/lessons/01-window-functions.md)) |
 
 Về tốc độ: PostgreSQL thường tự viết lại `IN`, `EXISTS` thành phép JOIN tương đương, nên đừng chọn cách viết vì lời đồn "cái này nhanh hơn". Viết cho đúng và dễ đọc trước, đo bằng `EXPLAIN ANALYZE` khi cần ([Đọc kế hoạch thực thi với EXPLAIN](/lessons/bbcd36c9-a5cb-59d9-b3fb-91978307dd3f), [Tối ưu truy vấn](/lessons/3d1620b6-aaf6-5983-a916-0f2d070b6113)).
 

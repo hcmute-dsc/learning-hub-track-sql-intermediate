@@ -1,6 +1,6 @@
 # Track `sql-intermediate`: SQL trung cấp
 
-Repo nội dung của track **SQL trung cấp** trên [HCMUTE DSC Learning Hub](https://learn.hcmute-dsc.io.vn): subquery, UNION, CASE, window function, CTE đệ quy, nhập xuất dữ liệu và thiết kế database, trên PostgreSQL 16 với bộ dữ liệu DSC Shop. 3 chương, 7 bài học, 7 bài tập.
+Repo nội dung của track **SQL trung cấp** trên [HCMUTE DSC Learning Hub](https://learn.hcmute-dsc.io.vn): subquery, UNION, CASE, window function, CTE đệ quy, nhập xuất dữ liệu và thiết kế database, trên PostgreSQL 16 với bộ dữ liệu DSC Shop. 3 chương, 8 bài học, 8 bài tập.
 
 Mỗi track một repo `hcmute-dsc/learning-hub-track-<slug>`, cùng chuẩn với template [`learning-hub-track-template`](https://github.com/hcmute-dsc/learning-hub-track-template) ([ADR-10](https://github.com/hcmute-dsc/learning-hub-docs/blob/main/docs/product/DECISIONS.md#adr-10--mỗi-track-một-repo-learning-hub-content-thành-registry)). Nội dung tách từ track [`sql-30-days`](https://github.com/hcmute-dsc/learning-hub-track-sql-30-days) ([learning-hub-content#58](https://github.com/hcmute-dsc/learning-hub-content/issues/58)), giữ nguyên `uid` của bài.
 

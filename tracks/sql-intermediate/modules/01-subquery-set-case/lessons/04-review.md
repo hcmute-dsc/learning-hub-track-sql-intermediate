@@ -70,7 +70,7 @@ Phần bài tập của bài này nằm ở bài tập [**Bài tập: Ôn tập 
 - Muốn giữ cả nhóm "không có dữ liệu": đi từ bảng chính bằng `LEFT JOIN`, dùng `COUNT(cot)` và `COALESCE`.
 - Nhiều bảng con (dòng hàng, thanh toán) cùng JOIN vào một bảng cha sẽ nhân dòng: tổng hợp từng bảng con riêng rồi mới JOIN.
 - "Có ở A mà không có ở B": `NOT EXISTS`, `LEFT JOIN ... IS NULL` hoặc `EXCEPT`; tránh `NOT IN` khi cột có thể `NULL`.
-- Top 1 mỗi nhóm và so với kỳ trước giải được bằng CTE + subquery tương quan / self JOIN; window function ở [Window function và truy vấn đệ quy](../../02-window-recursive/lessons/01-window-functions.md) sẽ làm gọn hơn.
+- Top 1 mỗi nhóm và so với kỳ trước giải được bằng CTE + subquery tương quan / self JOIN; window function ở [Window function](../../02-window-recursive/lessons/01-window-functions.md) sẽ làm gọn hơn.
 
 ## Đọc thêm
 

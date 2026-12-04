@@ -1,0 +1,18 @@
+uid: "01a23c7a-fac7-729a-b453-3f72686275a7"
+slug: "recursive-cte-exercises"
+title: "Bài tập: CTE đệ quy"
+type: "self_check"
+difficulty: "medium"
+lesson: "recursive-cte"
+estimatedMinutes: 40
+tags:
+  - "sql"
+authors:
+  - "github:TienNHM"
+license: "MIT"
+spec:
+  checklist:
+    - "Chọn đúng chiều JOIN: đi xuống cây (Bài 1, 4, 5) hay đi lên cây (Bài 2)"
+    - "Có điều kiện dừng và kiểu dữ liệu phần neo khớp phần đệ quy (Bài 2, 3)"
+    - "Tháng không có đơn vẫn hiện số 0 (Bài 3); danh mục gốc chưa bán vẫn hiện doanh thu 0 (Bài 4)"
+    - "Kết quả khớp bảng đáp án (Bài 1 đến 5)"

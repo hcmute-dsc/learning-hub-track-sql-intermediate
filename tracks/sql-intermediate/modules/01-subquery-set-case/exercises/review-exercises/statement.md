@@ -588,7 +588,7 @@ Kết quả:
 | Tai nghe & Loa | Tai nghe AirPods Pro 2 | 3 |
 | Tai nghe & Loa | Tai nghe Sony WH-1000XM5 | 3 |
 
-Dữ liệu nhỏ nên nhiều danh mục bị hòa. Cách này tự nhiên giữ tất cả sản phẩm đồng hạng. Ở [Window function và truy vấn đệ quy](../../../02-window-recursive/lessons/01-window-functions.md) bạn sẽ học `RANK()`/`ROW_NUMBER()` để giải bài "top N mỗi nhóm" gọn hơn và chọn được cách xử lý khi hòa.
+Dữ liệu nhỏ nên nhiều danh mục bị hòa. Cách này tự nhiên giữ tất cả sản phẩm đồng hạng. Ở [Window function](../../../02-window-recursive/lessons/01-window-functions.md) bạn sẽ học `RANK()`/`ROW_NUMBER()` để giải bài "top N mỗi nhóm" gọn hơn và chọn được cách xử lý khi hòa.
 
 </details>
 
@@ -635,7 +635,7 @@ Kết quả:
 | 2026-09-01 | 17630000 | 29990000 | -41.2 |
 | 2026-10-01 | 39980000 | 17630000 | 126.8 |
 
-Lọc `WHERE t.thang >= '2026-01-01'` đặt **sau** khi JOIN nên tháng 1/2026 vẫn tìm được tháng 12/2025 để so sánh. Nếu lọc năm 2026 ngay trong CTE, tháng 1 sẽ không có tháng trước. Dùng `LEFT JOIN` để tháng không có tháng trước (hoặc tháng trước không có doanh thu) vẫn hiện, với `thang_truoc` là `NULL`. Tháng 10/2026 mới có nửa tháng nên so sánh chưa công bằng. [Window function và truy vấn đệ quy](../../../02-window-recursive/lessons/01-window-functions.md) sẽ giải bài này bằng `LAG()`.
+Lọc `WHERE t.thang >= '2026-01-01'` đặt **sau** khi JOIN nên tháng 1/2026 vẫn tìm được tháng 12/2025 để so sánh. Nếu lọc năm 2026 ngay trong CTE, tháng 1 sẽ không có tháng trước. Dùng `LEFT JOIN` để tháng không có tháng trước (hoặc tháng trước không có doanh thu) vẫn hiện, với `thang_truoc` là `NULL`. Tháng 10/2026 mới có nửa tháng nên so sánh chưa công bằng. [Window function](../../../02-window-recursive/lessons/01-window-functions.md) sẽ giải bài này bằng `LAG()`.
 
 </details>
 

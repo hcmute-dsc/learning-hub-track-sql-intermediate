@@ -23,8 +23,10 @@ Cần Docker. Trong thư mục này chạy `docker compose up -d`, xem [setup/RE
 
 ### Chương 2: Window function và CTE đệ quy
 
-- [Window function và truy vấn đệ quy](modules/02-window-recursive/lessons/01-window-functions.md)
-- [Bài tập: Window function và truy vấn đệ quy](modules/02-window-recursive/exercises/recursive-queries-window-functions-exercises/statement.md)
+- [Window function](modules/02-window-recursive/lessons/01-window-functions.md)
+- [CTE đệ quy (WITH RECURSIVE)](modules/02-window-recursive/lessons/02-recursive-cte.md)
+- [Bài tập: Window function](modules/02-window-recursive/exercises/window-functions-exercises/statement.md)
+- [Bài tập: CTE đệ quy](modules/02-window-recursive/exercises/recursive-cte-exercises/statement.md)
 
 ### Chương 3: Nhập xuất dữ liệu và thiết kế database
 

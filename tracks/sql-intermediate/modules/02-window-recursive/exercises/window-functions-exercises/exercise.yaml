@@ -1,0 +1,17 @@
+uid: "967b88a8-5c73-51f6-b838-ca04b180f97a"
+slug: "window-functions-exercises"
+title: "Bài tập: Window function"
+type: "self_check"
+difficulty: "medium"
+lesson: "window-functions"
+estimatedMinutes: 45
+tags:
+  - "sql"
+authors:
+  - "github:TienNHM"
+license: "MIT"
+spec:
+  checklist:
+    - "Chọn đúng ROW_NUMBER, RANK hoặc DENSE_RANK theo cách đề xử lý giá trị đồng hạng (Bài 1, 2, 6)"
+    - "Lũy kế bắt đầu lại mỗi năm và khớp bảng kết quả Bài 3"
+    - "Lấy giá trị dòng trước bằng LAG và lọc kết quả window function ở truy vấn ngoài (Bài 4, 6)"

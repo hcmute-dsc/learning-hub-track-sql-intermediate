@@ -4,6 +4,11 @@ title: "Bài tập: Truy vấn con (subquery) và CTE"
 type: "self_check"
 difficulty: "medium"
 lesson: "subquery"
+approaches:
+  - slug: not-exists
+    title: "NOT EXISTS (cách trong đề)"
+  - slug: left-join-is-null
+    title: "LEFT JOIN rồi lọc IS NULL"
 estimatedMinutes: 55
 tags:
   - "sql"

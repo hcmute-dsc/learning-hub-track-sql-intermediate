@@ -4,6 +4,11 @@ title: "Bài tập: Window function"
 type: "self_check"
 difficulty: "medium"
 lesson: "window-functions"
+approaches:
+  - slug: window-in-cte
+    title: "Đặt ROW_NUMBER trong CTE rồi lọc ở truy vấn ngoài"
+  - slug: correlated-count
+    title: "Đếm đơn trước đó bằng subquery tương quan (không dùng window)"
 estimatedMinutes: 45
 tags:
   - "sql"
